@@ -5,24 +5,58 @@ class Program
     // Пример: "++у+н" → 3 из 4 → 75
     static int Percent(string marks)
     {
-        // TODO: напишите решение здесь
-        return 0;
+        int present = 0, absent = 0;
+        foreach (char mark in marks)
+        {
+            if (mark == '+')
+                present++;
+            else if (mark == 'н')
+                absent++;
+        }
+        if (present + absent == 0)
+            return 100;
+        return present * 100 / (present + absent);
     }
 
     // 2) Самая длинная серия пропусков: сколько 'н' подряд. Любая другая отметка серию прерывает.
     // Пример: "+нн+ннн+" → 3
     static int LongestAbsence(string marks)
     {
-        // TODO: напишите решение здесь
-        return 0;
+        int current = 0, longest = 0;
+        foreach (char mark in marks)
+        {
+            if (mark == 'н')
+                current++;
+            else
+                current = 0;
+            if (current > longest)
+                longest = current;
+        }
+        return longest;
     }
 
     // 3) Имена студентов, у которых Percent меньше minPercent, в новом массиве, в порядке списка.
     //    Размер массива сначала посчитайте (как в Задании 8 про высокий балл на РО 4.2).
     static string[] AtRisk(Attendance[] list, int minPercent)
     {
-        // TODO: напишите решение здесь
-        return new string[0];
+        int count = 0;
+        foreach (Attendance a in list)
+        {
+            if (Percent(a.Marks) < minPercent)
+                count++;
+        }
+
+        string[] names = new string[count];
+        int index = 0;
+        foreach (Attendance a in list)
+        {
+            if (Percent(a.Marks) < minPercent)
+            {
+                names[index] = a.Name;
+                index++;
+            }
+        }
+        return names;
     }
 
     static void Main()
